@@ -12,9 +12,12 @@ This page consolidates all RMM script documentation in one location. Each script
 ### System Administration
 - [analyze-directory-size.ps1](#analyze-directory-sizeps1)
 - [bitlocker-enable-superops.ps1](#bitlocker_enable_superopsps1)
+- [cleanup_directory.ps1](#cleanup_directoryps1)
 - [invoke-reboot-on-uptime.ps1](#invoke_reboot_on_uptimeps1)
 - [limehawk-admin-profile-branding.ps1](#limehawk_admin_profile_brandingps1)
+- [print_queue_reset.ps1](#print_queue_resetps1)
 - [windows-dism-sfc-chkdsk-maintenance.ps1](#windows_dism_sfc_chkdsk_maintenanceps1)
+- [windows11_compatibility_checker.ps1](#windows11_compatibility_checkerps1)
 
 ### Installation & Updates
 - [install-msi-from-url-minimal.ps1](#install_msi_from_url_minimalps1)
@@ -1001,6 +1004,71 @@ OK : BitLocker enablement process successfully initiated.
 
 ---
 
+### cleanup_directory.ps1
+
+#### Overview
+
+Cleans up files and directories older than a specified number of days. Logs deleted items to a file for audit trail and recovery purposes.
+
+#### Purpose
+
+Provides automated cleanup of old files and empty directories to free disk space and maintain organized file systems. Designed for scheduled execution via RMM platforms to manage temporary files, logs, and other aging data.
+
+#### Prerequisites
+
+- PowerShell 5.1 or later
+- Write permissions to target directory
+- Write permissions to create log file in target directory
+
+#### Configuration
+
+##### Required Inputs
+
+- **$folderPath**: The path to the folder to clean up
+- **$days**: The number of days old a file must be to be deleted
+
+#### Behavior
+
+1. Creates or appends to deleted_files.log in the target directory
+2. Scans for all files older than specified days (based on LastWriteTime)
+3. Logs and deletes matching files
+4. Scans for empty directories
+5. Removes empty directories and logs the action
+6. Writes completion message to log file
+
+#### Security Notes
+
+- All deletions are logged to deleted_files.log in the target directory
+- Files are permanently deleted (not moved to Recycle Bin)
+- Uses -Force parameter to bypass confirmation prompts
+
+#### Exit Codes
+
+- 0: Success
+- 1: Failure
+
+#### Example Output
+
+Log file content (deleted_files.log):
+```
+Cleanup Log - 11/18/2024 10:30:00 AM
+-----------------------------------
+Deleted: C:\Temp\old_file1.txt - Last Modified: 11/01/2024 2:15:00 PM
+Deleted: C:\Temp\old_file2.log - Last Modified: 10/25/2024 9:45:00 AM
+Deleted Directory: C:\Temp\EmptyFolder
+Cleanup completed. Files and directories older than 30 days have been removed from C:\Temp.
+```
+
+#### Version History
+
+- **v1.0.0**: Initial release
+
+#### Links
+
+- [View Script Source](https://github.com/limehawk/rmm-scripts/blob/main/scripts/cleanup_directory.ps1)
+
+---
+
 ### invoke_reboot_on_uptime.ps1
 
 #### Overview
@@ -1248,6 +1316,105 @@ Administrator Account : Returning to original state: Disabled
 
 ---
 
+### print_queue_reset.ps1
+
+#### Overview
+
+Resets and clears the Windows print queue by stopping the Print Spooler service, removing all queued print jobs from the spooler directory, and restarting the service. This resolves common printing issues caused by stuck or corrupted print jobs that prevent new documents from printing.
+
+#### Purpose
+
+Provides automated resolution of print queue issues in RMM environments. Handles locked files gracefully with retry logic and ensures the Print Spooler service is properly restarted.
+
+#### Prerequisites
+
+- Windows operating system
+- Administrator privileges (required to manage services and delete files)
+- Print Spooler service must exist on the system
+
+#### Configuration
+
+##### Required Inputs
+
+- **$serviceName**: Name of the Print Spooler service (default: "Spooler")
+- **$stopTimeout**: Maximum seconds to wait for service to stop (default: 30)
+- **$startTimeout**: Maximum seconds to wait for service to start (default: 30)
+
+#### Behavior
+
+1. Validates hardcoded input values
+2. Checks current status of Print Spooler service
+3. Stops the Print Spooler service if running and waits for handles to release
+4. Attempts to remove print job files with retry logic (3 attempts per file)
+5. Reports successfully removed and locked files separately
+6. Restarts the Print Spooler service (locked files removed on restart)
+7. Verifies service is running and reports final status
+
+#### Security Notes
+
+- No secrets in logs
+- Requires elevated privileges to modify system services
+- Only deletes files from the Windows spooler directory
+
+#### Exit Codes
+
+- 0: Success - Print queue cleared and service restarted
+- 1: Failure - Input validation failed, service operations failed, or errors
+
+#### Example Output
+
+```
+[ INPUT VALIDATION ]
+--------------------------------------------------------------
+Service name validated
+Stop timeout validated
+Start timeout validated
+
+[ SERVICE STATUS CHECK ]
+--------------------------------------------------------------
+Service : Spooler
+Status  : Running
+
+[ STOPPING PRINT SPOOLER ]
+--------------------------------------------------------------
+Stopping service Spooler
+Service stopped successfully
+
+[ CLEARING PRINT QUEUE ]
+--------------------------------------------------------------
+Spooler Directory : C:\Windows\System32\spool\PRINTERS
+Total Files Found : 5
+Removing files...
+Files Removed     : 5
+Queue cleared successfully
+
+[ STARTING PRINT SPOOLER ]
+--------------------------------------------------------------
+Starting service Spooler
+Service started successfully
+
+[ FINAL STATUS ]
+--------------------------------------------------------------
+Service : Spooler
+Status  : Running
+Result  : Print queue cleared and service restarted successfully
+
+[ SCRIPT COMPLETED ]
+--------------------------------------------------------------
+```
+
+#### Version History
+
+- **v1.1.0** (2025-01-17): Add retry logic and handle locked files gracefully
+- **v1.0.1** (2025-01-17): Fix Count property error for single file case
+- **v1.0.0** (2025-01-17): Initial release - Print queue reset script
+
+#### Links
+
+- [View Script Source](https://github.com/limehawk/rmm-scripts/blob/main/scripts/print_queue_reset.ps1)
+
+---
+
 ### windows_dism_sfc_chkdsk_maintenance.ps1
 
 #### Overview
@@ -1436,6 +1603,126 @@ Reboot command issued.
 #### Links
 
 - [View Script Source](https://github.com/limehawk/rmm-scripts/blob/main/scripts/windows_dism_sfc_chkdsk_maintenance.ps1)
+
+---
+
+### windows11_compatibility_checker.ps1
+
+#### Overview
+
+Evaluates system compatibility for Windows 11 upgrade by checking hardware requirements including TPM 2.0, Secure Boot, CPU compatibility, RAM, storage, and UEFI firmware. Identifies blockers preventing upgrade and attempts to enable required features where possible.
+
+#### Purpose
+
+Designed for RMM deployment to assess Windows 11 upgrade readiness across fleet of devices. Provides comprehensive compatibility assessment and identifies specific blockers that prevent upgrade.
+
+#### Prerequisites
+
+- PowerShell 5.1 or later
+- Administrator privileges required
+- Windows 10 or Windows 11 operating system
+- TPM and Secure Boot cmdlets available (built into Windows)
+
+#### Configuration
+
+##### Required Inputs
+
+- **MinimumRamGB**: Minimum RAM required in GB for Windows 11 (default: 4)
+- **MinimumStorageGB**: Minimum storage space required in GB (default: 64)
+- **AttemptAutoFix**: Whether to attempt automatic fixes like enabling TPM or Secure Boot (default: false)
+- **CheckOnly**: If true, only report compatibility status without making changes (default: true)
+
+#### Behavior
+
+1. Performs comprehensive hardware compatibility assessment
+2. Each requirement is checked independently (TPM, Secure Boot, CPU, RAM, storage, UEFI)
+3. Results are tracked for each check
+4. If CheckOnly is false and AttemptAutoFix is true, attempts to enable TPM and Secure Boot if hardware supports it
+5. Final report shows overall compatibility status and required actions
+6. Exit code indicates if system is ready for Windows 11 upgrade
+
+#### Security Notes
+
+- No secrets are printed to the console
+- Changing BIOS settings (TPM, Secure Boot) requires system reboot
+- Auto-fix operations are potentially disruptive to system
+
+#### Exit Codes
+
+- 0: System is Windows 11 compatible
+- 1: System has blockers preventing Windows 11 upgrade
+- 2: Script execution error
+
+#### Example Output
+
+```
+[ INPUT VALIDATION ]
+--------------------------------------------------------------
+MinimumRamGB     : 4
+MinimumStorageGB : 64
+AttemptAutoFix   : False
+CheckOnly        : True
+
+[ TPM CHECK ]
+--------------------------------------------------------------
+TPM Version      : 2.0
+TPM Present      : True
+TPM Enabled      : True
+TPM Activated    : True
+Result           : Pass
+
+[ SECURE BOOT CHECK ]
+--------------------------------------------------------------
+Secure Boot Capable : True
+Secure Boot Enabled : True
+Result              : Pass
+
+[ CPU COMPATIBILITY CHECK ]
+--------------------------------------------------------------
+CPU Name         : Intel Core i7-10700
+CPU Family       : Intel
+Result           : Pass
+
+[ RAM CHECK ]
+--------------------------------------------------------------
+Total RAM        : 16.00 GB
+Required RAM     : 4 GB
+Result           : Pass
+
+[ STORAGE CHECK ]
+--------------------------------------------------------------
+System Drive     : C:
+Available Space  : 250.00 GB
+Required Space   : 64 GB
+Result           : Pass
+
+[ FIRMWARE CHECK ]
+--------------------------------------------------------------
+Firmware Type    : UEFI
+Result           : Pass
+
+[ COMPATIBILITY SUMMARY ]
+--------------------------------------------------------------
+Total Checks     : 6
+Checks Passed    : 6
+Checks Failed    : 0
+Overall Status   : Compatible
+
+[ FINAL STATUS ]
+--------------------------------------------------------------
+This system is ready for Windows 11 upgrade.
+
+[ SCRIPT COMPLETED ]
+--------------------------------------------------------------
+```
+
+#### Version History
+
+- **v1.0.0** (2025-11-02): Initial Style A compliant release with Windows 11 compatibility checking and optional auto-fix capability
+
+#### Links
+
+- [View Script Source](https://github.com/limehawk/rmm-scripts/blob/main/scripts/windows11_compatibility_checker.ps1)
 
 ---
 

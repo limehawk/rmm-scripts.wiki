@@ -16,7 +16,7 @@ All scripts in this repository follow the **Limehawk Style A** methodology for P
 View the complete **[[Scripts]]** page for detailed documentation on all scripts, organized by category:
 
 - **Docker & Container Management** (3 scripts) - Dokploy deployment automation, Docker volume cleanup, Ubuntu/Debian system updates
-- **System Administration** (5 scripts) - Disk analysis, BitLocker management, hardware reporting, system maintenance
+- **System Administration** (8 scripts) - Disk analysis, BitLocker management, hardware reporting, system maintenance, directory cleanup, print queue reset, Windows 11 compatibility
 - **Security & Antivirus** (8 scripts) - AV management, installation, and cleanup
 - **Installation & Updates** (2 scripts) - MSI deployment, winget installation
 - **Device Management** (4 scripts) - Device renaming, reboot scheduling, admin account management
