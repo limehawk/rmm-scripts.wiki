@@ -4,6 +4,11 @@ This page consolidates all RMM script documentation in one location. Each script
 
 ## Table of Contents
 
+### Docker & Container Management
+- [dokploy_deploy_running_apps.sh](#dokploy_deploy_running_appssh)
+- [dokploy_orphaned_volumes_cleanup.sh](#dokploy_orphaned_volumes_cleanupsh)
+- [ubuntu_debian_update_verbose.sh](#ubuntu_debian_update_verbosesh)
+
 ### System Administration
 - [analyze-directory-size.ps1](#analyze-directory-sizeps1)
 - [bitlocker-enable-superops.ps1](#bitlocker_enable_superopsps1)
@@ -47,6 +52,251 @@ This page consolidates all RMM script documentation in one location. Each script
 - [sentinelone_start_services.ps1](#sentinelone_start_servicesps1)
 - [sentinelone_uninstall_linux.sh](#sentinelone_uninstall_linuxsh)
 - [huntress_install_macos.sh](#huntress_install_macossh)
+
+---
+
+## Docker & Container Management
+
+### dokploy_deploy_running_apps.sh
+
+#### Overview
+
+Automatically fetches all Dokploy applications and triggers deployments for running applications while skipping idle ones. Uses the Dokploy API to retrieve application status and initiate deployments with proper error handling.
+
+#### Purpose
+
+Automates the deployment process for all running Dokploy applications. Fetches application metadata via the Dokploy API, checks each app's status, and triggers deployments only for apps that are currently running. Idle applications are skipped to prevent unnecessary resource usage and deployment conflicts.
+
+#### Prerequisites
+
+- curl installed
+- Network connectivity to Dokploy domain
+- Valid Dokploy API token with deployment permissions
+- Dokploy domain properly configured
+
+#### Configuration
+
+##### Required Inputs
+
+- **DOKPLOY_DOMAIN**: Your Dokploy domain (e.g., "app.dokploy.com")
+- **API_TOKEN**: API token from Dokploy profile settings
+
+#### Behavior
+
+1. Fetches all application IDs from Dokploy via API
+2. Iterates through each application ID
+3. Retrieves application info including status, name, and project
+4. Skips applications with "idle" status
+5. Triggers deployment for applications with "running" status
+6. Displays progress and results for each application
+7. Adds 2-second delay between deployments to avoid API rate limits
+
+#### Security Notes
+
+- API token must be kept secure and not committed to version control
+- Replace API_TOKEN placeholder before running
+- API calls use HTTPS for encrypted communication
+- No sensitive data logged to console
+
+#### Exit Codes
+
+- 0: Success (all deployments processed)
+- 1: Failure (error occurred during execution)
+
+#### Example Output
+
+```
+➡️  Fetching all application IDs...
+✅ Found all applications. Starting status check...
+------------------------------------------------
+Fetching info for app: abc123def456
+🟡 Skipping 'idle' app: Project: MyProject, App: MyApp (ID: abc123def456)
+------------------------------------------------
+Fetching info for app: xyz789ghi012
+🚀 Triggering deployment for 'running' app (running): Project: WebApp, App: Frontend (ID: xyz789ghi012)
+✔️  Deployment triggered for WebApp - Frontend.
+------------------------------------------------
+🎉 All deployments have been processed!
+```
+
+#### Version History
+
+- **v1.0.0** (2024-11-18): Initial release with Limehawk Style A formatting
+
+#### Links
+
+- [View Script Source](https://github.com/limehawk/rmm-scripts/blob/main/scripts/dokploy_deploy_running_apps.sh)
+
+---
+
+### dokploy_orphaned_volumes_cleanup.sh
+
+#### Overview
+
+Identifies and removes orphaned Docker volumes by scanning all containers and Docker Swarm services for volume usage. Provides detailed volume information and optional automatic cleanup with configurable safe mode operation.
+
+#### Purpose
+
+Scans Docker containers and Swarm services to identify volumes that are not currently mounted or in use. Provides detailed information about orphaned volumes including size, creation date, and mount point. Can optionally remove orphaned volumes automatically to free up disk space.
+
+#### Prerequisites
+
+- Docker installed and running
+- Root/sudo access for volume inspection and removal
+- Docker Swarm (optional, script works without it)
+
+#### Configuration
+
+##### Required Inputs
+
+- **AUTO_REMOVE**: Set to true to automatically remove orphaned volumes, false for safe mode (list only)
+
+#### Behavior
+
+1. Scans all Docker containers (running and stopped) for volume mounts
+2. Scans all Docker Swarm services for volume usage
+3. Compares all system volumes against used volumes
+4. Displays detailed information for each orphaned volume
+5. Optionally removes orphaned volumes if AUTO_REMOVE is true
+
+#### Security Notes
+
+- No secrets exposed in output
+- Requires privileged access to Docker daemon
+- Volume data is permanently deleted when removed
+
+#### Exit Codes
+
+- 0: Success
+- 1: Failure (error occurred)
+
+#### Example Output
+
+```
+===================================
+Dokploy Orphaned Volumes Finder
+===================================
+
+Step 1: Scanning containers for volume usage...
+  ✓ Scanned 15 containers
+
+Step 2: Scanning Docker Swarm services for volume usage...
+  ✓ Scanned 3 Swarm services
+
+Step 3: Getting all volumes on system...
+  ✓ Found 20 total volumes
+  ✓ Found 18 volumes in use
+
+Step 4: Identifying orphaned volumes...
+
+Found 2 orphaned volume(s):
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Volume: old_app_data
+  Created: 2024-10-15 14:23:45
+  Driver: local
+  Size: 2.3G
+  Path: /var/lib/docker/volumes/old_app_data/_data
+  Status: ⚠️  NOT USED by any container or service
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+===================================
+
+Removing 2 orphaned volumes...
+Done!
+```
+
+#### Version History
+
+- **v1.0.0** (2024-11-18): Initial release with Limehawk Style A formatting
+
+#### Links
+
+- [View Script Source](https://github.com/limehawk/rmm-scripts/blob/main/scripts/dokploy_orphaned_volumes_cleanup.sh)
+
+---
+
+### ubuntu_debian_update_verbose.sh
+
+#### Overview
+
+Automated system update script for Ubuntu/Debian systems with verbose output, color-coded status messages, and configurable update options. Handles package updates, cleanup, and reboot detection with clear success/failure reporting.
+
+#### Purpose
+
+Automates system package updates for Ubuntu/Debian systems with verbose output and error handling. Updates package lists, upgrades installed packages, removes unused dependencies, and cleans package cache. Provides color-coded status messages and reboot detection.
+
+#### Prerequisites
+
+- Root/sudo access required
+- Ubuntu or Debian-based Linux distribution
+- Network connectivity to package repositories
+- apt package manager
+
+#### Configuration
+
+##### Required Inputs
+
+- **ENSURE_APT_UTILS**: Install apt-utils if missing (recommended: true)
+- **ENABLE_FULL_UPGRADE**: Use dist-upgrade instead of upgrade (default: false)
+- **ENABLE_AUTOREMOVE**: Remove unused packages after upgrade (default: true)
+- **ENABLE_CACHE_CLEAN**: Clean apt cache to free disk space (default: true)
+- **ENABLE_COLOR_OUTPUT**: Use colored terminal output (default: true)
+
+#### Behavior
+
+1. Updates package lists from repositories
+2. Ensures apt-utils is installed for proper configuration
+3. Upgrades all system packages (or performs dist-upgrade if enabled)
+4. Removes unused packages and dependencies if enabled
+5. Cleans apt cache if enabled
+6. Checks if system reboot is required and notifies user
+
+#### Security Notes
+
+- No secrets exposed in output
+- Uses DEBIAN_FRONTEND=noninteractive to prevent interactive prompts
+- Runs with elevated privileges (sudo required)
+
+#### Exit Codes
+
+- 0: Success (all updates completed)
+- Non-zero: Failure (error occurred during execution)
+
+#### Example Output
+
+```
+=== Starting System Update ===
+
+--- Starting: Updating package lists ---
+Hit:1 http://archive.ubuntu.com/ubuntu jammy InRelease
++++ Success: Updating package lists +++
+
+--- apt-utils already installed ---
+
+--- Starting: Upgrading all system packages ---
+Reading package lists...
+Building dependency tree...
++++ Success: Upgrading all system packages +++
+
+--- Starting: Removing unused packages ---
++++ Success: Removing unused packages +++
+
+--- Starting: Cleaning up apt cache ---
++++ Success: Cleaning up apt cache +++
+
+=== All System Update Tasks Complete ===
+
+*** System reboot required ***
+```
+
+#### Version History
+
+- **v1.0.0** (2024-11-18): Updated with Limehawk Style A formatting
+
+#### Links
+
+- [View Script Source](https://github.com/limehawk/rmm-scripts/blob/main/scripts/ubuntu_debian_update_verbose.sh)
 
 ---
 
