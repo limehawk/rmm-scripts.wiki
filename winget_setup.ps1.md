@@ -1,4 +1,4 @@
-# winget_installer.ps1
+# winget_setup.ps1
 
 Installs winget (Windows Package Manager) on Windows systems using the most reliable installation method.
 
@@ -141,5 +141,5 @@ Winget          : Installed and working
 
 ## Links
 
-- [View Script Source](https://github.com/limehawk/rmm-scripts/blob/main/scripts/winget_installer.ps1)
+- [View Script Source](https://github.com/limehawk/rmm-scripts/blob/main/scripts/winget_setup.ps1)
 - [[Scripts]] - Back to script index

@@ -1,4 +1,4 @@
-# run_mrt_scan.ps1
+# mrt_scan.ps1
 
 Windows Malicious Software Removal Tool (MRT) scanner with configurable scan modes.
 
@@ -113,5 +113,5 @@ MRT scan completed successfully
 
 ## Links
 
-- [View Script Source](https://github.com/limehawk/rmm-scripts/blob/main/scripts/run_mrt_scan.ps1)
+- [View Script Source](https://github.com/limehawk/rmm-scripts/blob/main/scripts/mrt_scan.ps1)
 - [[Scripts]] - Back to script index

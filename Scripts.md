@@ -26,7 +26,7 @@ This page serves as an index for all RMM script documentation. Click on any scri
 | [[windows_firewall_toggle.ps1]] | Windows | Toggle Windows Firewall on/off |
 | [[winre_restore.ps1]] | Windows | Restore Windows Recovery Environment |
 | [[winreagent_cleanup.ps1]] | Windows | Clean up WinRE agent files |
-| [[run_mrt_scan.ps1]] | Windows | Run Malicious Software Removal Tool |
+| [[mrt_scan.ps1]] | Windows | Run Malicious Software Removal Tool |
 
 ---
 
@@ -206,7 +206,7 @@ This page serves as an index for all RMM script documentation. Click on any scri
 | Script | Platform | Description |
 |--------|----------|-------------|
 | [[install_msi_from_url_minimal.ps1]] | Windows | Install MSI from URL |
-| [[winget_installer.ps1]] | Windows | Install winget package manager |
+| [[winget_setup.ps1]] | Windows | Install winget package manager |
 
 ---
 
