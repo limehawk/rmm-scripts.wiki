@@ -51,10 +51,10 @@ This page serves as an index for all RMM script documentation. Click on any scri
 
 | Script | Platform | Description |
 |--------|----------|-------------|
-| [[local_admin_create.ps1]] | Windows | Create local administrator account |
-| [[local_admin_toggle.ps1]] | Windows | Enable/disable local admin account |
 | [[local_user_create.ps1]] | Windows | Create local user account |
 | [[local_user_delete.ps1]] | Windows | Delete local user and profile |
+| [[local_user_admin_create.ps1]] | Windows | Create local administrator account |
+| [[local_user_admin_toggle.ps1]] | Windows | Add/remove user from Administrators group |
 | [[delprof2_delete_old_profiles.ps1]] | Windows | Delete profiles older than 30 days |
 | [[delprof2_delete_all_profiles.ps1]] | Windows | Delete all non-system profiles |
 | [[delprof2_keep_selected_profile.ps1]] | Windows | Delete all except specified profile |
