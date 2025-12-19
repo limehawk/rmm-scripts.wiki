@@ -59,6 +59,7 @@ This page serves as an index for all RMM script documentation. Click on any scri
 | [[delprof2_delete_all_profiles.ps1]] | Windows | Delete all non-system profiles |
 | [[delprof2_keep_selected_profile.ps1]] | Windows | Delete all except specified profile |
 | [[delprof2_delete_specific_profile.ps1]] | Windows | Delete a specific user profile |
+| [[user_accounts_report.ps1]] | Windows | Generate user accounts and profiles report |
 
 ---
 
@@ -93,6 +94,7 @@ This page serves as an index for all RMM script documentation. Click on any scri
 | [[potplayer_install.ps1]] | Windows | Install PotPlayer |
 | [[wifiman_install.ps1]] | Windows | Install WiFiman |
 | [[winget_upgrade_all.ps1]] | Windows | Upgrade all winget packages |
+| [[foxit_pdf_editor_plus_install.ps1]] | Windows | Install Foxit PDF Editor+ from MS Store |
 
 ---
 
@@ -152,7 +154,7 @@ This page serves as an index for all RMM script documentation. Click on any scri
 
 | Script | Platform | Description |
 |--------|----------|-------------|
-| [[invoke_reboot_on_uptime.ps1]] | Windows | Reboot if uptime exceeds threshold |
+| [[maintenance_reboot.ps1]] | Windows | Reboot if uptime exceeds threshold or pending flags |
 | [[reboot_on_uptime_macos.sh]] | macOS | Reboot if uptime exceeds 14 days |
 | [[macos_auto_updates_enable.sh]] | macOS | Enable automatic updates |
 | [[winre_partition_resize.ps1]] | Windows | Resize WinRE partition |
@@ -207,6 +209,7 @@ This page serves as an index for all RMM script documentation. Click on any scri
 |--------|----------|-------------|
 | [[install_msi_from_url_minimal.ps1]] | Windows | Install MSI from URL |
 | [[winget_setup.ps1]] | Windows | Install winget package manager |
+| [[winget_install_package.ps1]] | Windows | Install package via winget (SuperOps) |
 
 ---
 
@@ -249,3 +252,4 @@ This page serves as an index for all RMM script documentation. Click on any scri
 | [[sentinelone_start_services.ps1]] | Windows | Start SentinelOne services |
 | [[sentinelone_uninstall_linux.sh]] | Linux | Uninstall SentinelOne |
 | [[huntress_install_macos.sh]] | macOS | Install Huntress agent |
+| [[secure_delete_with_certificate.ps1]] | Windows | Secure delete files with DoD-compliant certificate |
