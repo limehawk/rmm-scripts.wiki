@@ -1,4 +1,4 @@
-# remove_onedrive_complete.ps1
+# onedrive_remove_complete.ps1
 
 Performs a complete, multi-path uninstallation of Microsoft OneDrive with permanent startup suppression.
 
@@ -124,5 +124,5 @@ OneDrive removal complete - reboot recommended for full cleanup
 
 ## Links
 
-- [View Script Source](https://github.com/limehawk/rmm-scripts/blob/main/scripts/remove_onedrive_complete.ps1)
+- [View Script Source](https://github.com/limehawk/rmm-scripts/blob/main/scripts/onedrive_remove_complete.ps1)
 - [[Scripts]] - Back to script index

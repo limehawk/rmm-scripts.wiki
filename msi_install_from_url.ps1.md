@@ -1,4 +1,4 @@
-# install_msi_from_url_minimal.ps1
+# msi_install_from_url.ps1
 
 Downloads and silently installs an MSI package from a specified URL.
 
@@ -85,5 +85,5 @@ Edit $MsiScriptUrl with the full URL to the MSI file.
 
 ## Links
 
-- [View Script Source](https://github.com/limehawk/rmm-scripts/blob/main/scripts/install_msi_from_url_minimal.ps1)
+- [View Script Source](https://github.com/limehawk/rmm-scripts/blob/main/scripts/msi_install_from_url.ps1)
 - [[Scripts]] - Back to script index

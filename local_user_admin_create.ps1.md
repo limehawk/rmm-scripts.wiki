@@ -1,4 +1,4 @@
-# local_admin_create.ps1
+# local_user_admin_create.ps1
 
 Creates or updates a local administrator account with a cryptographically secure random password.
 
@@ -83,5 +83,5 @@ Password : ****************
 
 ## Links
 
-- [View Script Source](https://github.com/limehawk/rmm-scripts/blob/main/scripts/local_admin_create.ps1)
+- [View Script Source](https://github.com/limehawk/rmm-scripts/blob/main/scripts/local_user_admin_create.ps1)
 - [[Scripts]] - Back to script index

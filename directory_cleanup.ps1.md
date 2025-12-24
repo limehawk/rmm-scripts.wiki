@@ -1,4 +1,4 @@
-# cleanup_directory.ps1
+# directory_cleanup.ps1
 
 Cleans up files and directories older than a specified number of days.
 
@@ -68,5 +68,5 @@ Cleanup completed. Files and directories older than 30 days have been removed fr
 
 ## Links
 
-- [View Script Source](https://github.com/limehawk/rmm-scripts/blob/main/scripts/cleanup_directory.ps1)
+- [View Script Source](https://github.com/limehawk/rmm-scripts/blob/main/scripts/directory_cleanup.ps1)
 - [[Scripts]] - Back to script index

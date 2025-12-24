@@ -1,4 +1,4 @@
-# reset_windows_update.ps1
+# windows_update_reset.ps1
 
 Completely reset Windows Update components.
 
@@ -102,5 +102,5 @@ Status : Success
 
 ## Links
 
-- [View Script Source](https://github.com/limehawk/rmm-scripts/blob/main/scripts/reset_windows_update.ps1)
+- [View Script Source](https://github.com/limehawk/rmm-scripts/blob/main/scripts/windows_update_reset.ps1)
 - [[Scripts]] - Back to script index

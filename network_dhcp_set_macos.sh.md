@@ -1,4 +1,4 @@
-# set_dhcp_macos.sh
+# network_dhcp_set_macos.sh
 
 Configures primary network interface to use DHCP.
 
@@ -85,5 +85,5 @@ If IP shows 'Acquiring...', wait a few seconds for DHCP lease.
 
 ## Links
 
-- [View Script Source](https://github.com/limehawk/rmm-scripts/blob/main/scripts/set_dhcp_macos.sh)
+- [View Script Source](https://github.com/limehawk/rmm-scripts/blob/main/scripts/network_dhcp_set_macos.sh)
 - [[Scripts]] - Back to script index

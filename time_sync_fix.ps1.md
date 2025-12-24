@@ -1,4 +1,4 @@
-# fix_time_sync.ps1
+# time_sync_fix.ps1
 
 Fix Windows time synchronization issues.
 
@@ -86,5 +86,5 @@ Time      : 2025-11-29 14:32:15
 
 ## Links
 
-- [View Script Source](https://github.com/limehawk/rmm-scripts/blob/main/scripts/fix_time_sync.ps1)
+- [View Script Source](https://github.com/limehawk/rmm-scripts/blob/main/scripts/time_sync_fix.ps1)
 - [[Scripts]] - Back to script index

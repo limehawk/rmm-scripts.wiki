@@ -1,4 +1,4 @@
-# local_admin_toggle.ps1
+# local_user_admin_toggle.ps1
 
 Adds or removes a local user from the Administrators group.
 
@@ -78,5 +78,5 @@ Action : User added to Administrators
 
 ## Links
 
-- [View Script Source](https://github.com/limehawk/rmm-scripts/blob/main/scripts/local_admin_toggle.ps1)
+- [View Script Source](https://github.com/limehawk/rmm-scripts/blob/main/scripts/local_user_admin_toggle.ps1)
 - [[Scripts]] - Back to script index

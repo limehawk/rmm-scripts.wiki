@@ -1,4 +1,4 @@
-# analyze-directory-size.ps1
+# directory_size_analyze.ps1
 
 Runs a command-line disk usage analysis on a specified directory using gdu (Go Disk Usage analyzer).
 
@@ -142,6 +142,6 @@ Cleanup complete. Cache directory removed.
 
 ## Links
 
-- [View Script Source](https://github.com/limehawk/rmm-scripts/blob/main/scripts/analyze-directory-size.ps1)
+- [View Script Source](https://github.com/limehawk/rmm-scripts/blob/main/scripts/directory_size_analyze.ps1)
 - [gdu GitHub Repository](https://github.com/dundee/gdu)
 - [[Scripts]] - Back to script index

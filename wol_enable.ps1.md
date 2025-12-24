@@ -1,4 +1,4 @@
-# enable_wake_on_lan.ps1
+# wol_enable.ps1
 
 Enable Wake-on-LAN in BIOS/UEFI and Windows NIC settings for Dell, HP, and Lenovo systems.
 
@@ -88,5 +88,5 @@ Status : Success
 
 ## Links
 
-- [View Script Source](https://github.com/limehawk/rmm-scripts/blob/main/scripts/enable_wake_on_lan.ps1)
+- [View Script Source](https://github.com/limehawk/rmm-scripts/blob/main/scripts/wol_enable.ps1)
 - [[Scripts]] - Back to script index
